@@ -1,20 +1,13 @@
-const pokemonList = [
-  {
-    name: "bulbasaur",
-    imgSrc:
-      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
-  },
-  {
-    name: "mew",
-  },
-];
+interface pokemonProps {
+  name: string;
+  imgSrc: string;
+}
 
-function PokemonCard() {
-  const pokemon = pokemonList[0];
+function PokemonCard({ props }: pokemonProps) {
   return (
     <figure>
-      <img src={pokemon.imgSrc} />
-      <figcaption>{pokemon.name}</figcaption>
+      <img src={props.imgSrc} />
+      <figcaption>{props.name}</figcaption>
     </figure>
   );
 }
