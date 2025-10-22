@@ -1,6 +1,8 @@
 interface pokemonProps {
-  name: string;
-  imgSrc: string;
+  props: {
+    name: string;
+    imgSrc?: string;
+  };
 }
 
 function PokemonCard({ props }: pokemonProps) {
