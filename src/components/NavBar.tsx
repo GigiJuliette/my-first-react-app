@@ -8,21 +8,22 @@ interface NavBarProps {
     pokemonList: Pokemon[];
 }
 
-function NavBar({setPokemonName,pokemonList}: NavBarProps ){
-
-    const handlePokemonName = (name) => {
-        setPokemonName(name);
-    }
-    
-   return (
-    <>
-        <nav>
-            {pokemonList.map((toto) => (
-                <button type="button" key={toto.name} onClick={() => handlePokemonName(toto.name)} >{toto.name}</button>
-            ))}
-        </nav >
-    </>
-    );
+function NavBar({ setPokemonName, pokemonList }: NavBarProps) {
+    const button = pokemonList.map((toto) => { 
+      return (
+        <button
+            key={toto.name} 
+            onClick={() =>{
+              setPokemonName(toto.name)
+              toto.name === "pikachu" && window.alert('PIKAAAAAAAA')
+            }}
+          >
+            {toto.name}
+          </button>
+      );
+    })
+    return ( 
+        <nav>{button}</nav>
+    )
 }
-
 export default NavBar;

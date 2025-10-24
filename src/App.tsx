@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import PokemonCard from "./components/PokemonCard";
 import NavBar from "./components/NavBar";
@@ -38,9 +38,15 @@ function App() {
     throw new Error("Invalid pokemon name");
   }
 
+  useEffect(() => {
+    window.alert("hello pokemon trainer :)")
+    return 
+  },[],
+); 
+
+
   return (
     <>
-    {console.log(pokemon)}
       <NavBar setPokemonName={setPokemonName} pokemonList={pokemonList}/>
       <PokemonCard props={pokemon} />
     </>
