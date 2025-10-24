@@ -8,8 +8,8 @@ interface pokemonProps {
 function PokemonCard({ props }: pokemonProps) {
   return (
     <figure>
-      <img src={props.imgSrc} />
-      <figcaption>{props.name}</figcaption>
+      {props.imgSrc !== undefined ? <img src={props.imgSrc} /> : <p>???</p>}
+      <figcaption>{props?.name}</figcaption>
     </figure>
   );
 }
